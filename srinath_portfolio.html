@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srinath A - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #3b82f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s 0.2s backwards;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s 0.4s backwards;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .about-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .about-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--light);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .project-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .tech-stack {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .project-card ul {
+            margin-left: 1.5rem;
+            color: #475569;
+        }
+
+        .project-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .education-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .cgpa {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .activity-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .activity-card ul {
+            margin-left: 1.5rem;
+        }
+
+        .activity-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Srinath A</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#activities">Activities</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Srinath A</h1>
+        <p>Information Technology Student | Full Stack Developer | Data Enthusiast</p>
+        <div class="contact-info">
+            <div class="contact-item">📞 6382139300</div>
+            <div class="contact-item">📧 iamshreeenath@gmail.com</div>
+            <div class="contact-item">📍 Pollachi – 642003</div>
+            <div class="contact-item">
+                <a href="https://linkedin.com/in/srinatha-26-it/" target="_blank" style="color: white;">🔗 LinkedIn</a>
+            </div>
+        </div>
+        <div style="margin-top: 2rem;">
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content fade-in">
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                A dedicated and smart working individual with a strong curiosity for learning, capable of adapting to dynamic 
+                environments. I thrive in collaborative teams and am committed to continuous growth in the evolving field of 
+                information technology. My interests span Full Stack Development, Data Engineering, and Python for Data Science.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="skills">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <h3>Programming Languages</h3>
+                <div class="skill-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Java</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>Web Technologies</h3>
+                <div class="skill-tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Express</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>Databases</h3>
+                <div class="skill-tags">
+                    <span class="tag">MySQL</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>Tools & Platforms</h3>
+                <div class="skill-tags">
+                    <span class="tag">Git</span>
+                    <span class="tag">GitHub</span>
+                    <span class="tag">VS Code</span>
+                    <span class="tag">PyCharm</span>
+                    <span class="tag">Power BI</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>Concepts</h3>
+                <div class="skill-tags">
+                    <span class="tag">OOP</span>
+                    <span class="tag">SDLC</span>
+                    <span class="tag">Agile</span>
+                    <span class="tag">API Development</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>Soft Skills</h3>
+                <div class="skill-tags">
+                    <span class="tag">Adaptability</span>
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Collaboration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        
+        <div class="project-card fade-in">
+            <h3>1. Student Score Prediction using Machine Learning</h3>
+            <p class="tech-stack">Technologies: Python, Pandas, NumPy, Scikit-Learn, Matplotlib</p>
+            <ul>
+                <li>Built an ML model to predict student scores using study related features</li>
+                <li>Performed data cleaning, preprocessing, EDA and feature engineering</li>
+                <li>Implemented Linear Regression, Ridge and Random Forest for comparison</li>
+                <li>Achieved ~92% accuracy with MAE, RMSE and R² evaluation</li>
+                <li>Created a simple prediction script for real time score estimation</li>
+            </ul>
+        </div>
+
+        <div class="project-card fade-in">
+            <h3>2. File Shield – Secure File Transfer using QR Code & OTP Authentication</h3>
+            <p class="tech-stack">Technologies: HTML, CSS, JavaScript, React, Node.js, Express, MySQL</p>
+            <ul>
+                <li>Developed secure file upload/download system using OTP-based authentication</li>
+                <li>Implemented AES 256 for encryption, REST APIs, QR code generation, and email verification</li>
+                <li>Designed MySQL schema for user verification and encrypted file metadata</li>
+                <li>Added token validation and auto cleanup to enhance performance and security</li>
+            </ul>
+        </div>
+
+        <div class="project-card fade-in">
+            <h3>3. Exploratory Data Analysis on Life Expectancy</h3>
+            <p class="tech-stack">Technologies: Python, Pandas, Matplotlib</p>
+            <ul>
+                <li>Cleaned and transformed global health datasets for analysis</li>
+                <li>Identified key factors influencing life expectancy using correlations</li>
+                <li>Generated automated visual insights through an EDA pipeline</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-card fade-in">
+            <h3>B. Tech - Information Technology</h3>
+            <p style="color: #64748b; margin: 0.5rem 0;">P.A. College of Engineering and Technology, Pollachi</p>
+            <p style="color: #475569;">2022 - 2026</p>
+            <span class="cgpa">CGPA: 8.71 (up to 6th semester)</span>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h3 style="color: var(--dark); margin-bottom: 1rem;">Courses Completed</h3>
+            <div class="skill-tags">
+                <span class="tag">Python 101 for Data Science – Cognitive Class</span>
+                <span class="tag">SQL (Basic) – HackerRank</span>
+                <span class="tag">Artificial Intelligence - Infosys Springboard</span>
+                <span class="tag">Full Stack Web Development - Marcello Tech</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="activities">
+        <h2 class="section-title">Activities & Achievements</h2>
+        <div class="activities-grid">
+            <div class="activity-card fade-in">
+                <h3>Co-Curricular Activities</h3>
+                <ul>
+                    <li><strong>Finalist</strong> – Hackfest 2k25 at MKCE</li>
+                    <li>Participated in several intercollegiate technical events and symposiums</li>
+                    <li>Enhanced technical knowledge through practical exposure</li>
+                </ul>
+            </div>
+
+            <div class="activity-card fade-in">
+                <h3>Extra-Curricular Activities</h3>
+                <ul>
+                    <li><strong>Executive Member</strong> – Association of Information Technology (2024-2025)</li>
+                    <li>Awarded prizes in Skit, English Poetry, and Short Film competitions</li>
+                    <li>Active participant in college cultural festivals</li>
+                </ul>
+            </div>
+
+            <div class="activity-card fade-in">
+                <h3>Languages</h3>
+                <div class="skill-tags" style="margin-top: 1rem;">
+                    <span class="tag">Tamil</span>
+                    <span class="tag">English</span>
+                    <span class="tag">Telugu</span>
+                    <span class="tag">Kannada</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Srinath A. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Passionate about technology and continuous learning</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Project card click effect
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
